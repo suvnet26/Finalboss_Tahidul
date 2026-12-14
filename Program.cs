@@ -12,8 +12,8 @@ internal class Program
        
 
         const string connectionString =
-            "Server=comet-direct.usbx.me;Port=17815;Database=yh_tahidul_HotelSystem;User=yh_tahidul;Password=pptQRS5vST98rT;";
-        // "Server=;Port=;Database=yh_tahidul_HotelSystem;User=l;Password=;";
+        //"Server=;Port=;Database=yh_tahidul, interface;User=l;Password=;";
+          "Server=comet-direct.usbx.me;Port=17815;Database=yh_tahidul_HotelSystem;User=yh_tahidul;Password=pptQRS5vST98rT;";
 
 
         using var connection = new MySqlConnection(connectionString);
@@ -38,7 +38,7 @@ internal class Program
             Console.WriteLine("6. Check in");
             Console.WriteLine("7. Check out");
             Console.WriteLine("8. Add review");
-            Console.WriteLine("9. Add Room");
+           
 
             Console.WriteLine("0. Exit");
             Console.Write("Choose: ");
@@ -102,17 +102,6 @@ internal class Program
                             CreatedAt = DateTime.Now
                         };
                         Console.WriteLine($"Review created. ID: {reviews.AddReview(review)}");
-                        break;
-                    case "9":
-
-                        var newRoom = new Room
-                        {
-                            RoomNumber = Read("Room number: "),
-                            Floor = byte.Parse(Read("Floor: ")),
-                            RoomTypeId = int.Parse(Read("Room type ID (1=Single, 2=Double, 3=Family): ")),
-                            IsActive = true
-                        };
-                        Console.WriteLine($"Room created. ID: {rooms.AddRoom(newRoom)}");
                         break;
 
                     case "0":
