@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace HotelManagementD.Models
+namespace Finalboss_Tahidul.Models
 {
    public class Customer
     {

@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.Entity.Infrastructure;
 using System.Text;
 using MySqlConnector;
 
-namespace HotelManagementD.Data
+namespace Finalboss_Tahidul.Data
 {
     public class MySqlConnectionFactory : IDbConnectionFactory
     {

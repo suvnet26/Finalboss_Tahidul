@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Text;
 
-namespace HotelManagementD.Data
+namespace Finalboss_Tahidul.Data
 {
     public interface IDbConnectionFactory
     {
