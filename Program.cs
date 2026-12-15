@@ -37,6 +37,7 @@ internal class Program
             Console.WriteLine("6. Check in");
             Console.WriteLine("7. Check out");
             Console.WriteLine("8. Add review");
+            Console.WriteLine("9");
            
 
             Console.WriteLine("0. Exit");
@@ -70,12 +71,30 @@ internal class Program
                         break;
 
                     case "4":
-                        var arrival = DateTime.Parse(Read("Arrival (yyyy-MM-dd): "));
-                        var departure = DateTime.Parse(Read("Departure (yyyy-MM-dd): "));
-                        int guests = int.Parse(Read("Number of guests: "));
-                        foreach (var room in rooms.GetAvailableRooms(arrival, departure, guests))
-                            Console.WriteLine($"{room.Id} | Room {room.RoomNumber} | {room.RoomTypeName} | {room.PricePerNight:C}/night");
-                        break;
+                        {
+                            if (!DateTime.TryParseExact(Read("Arrival (yyyy-MM-dd): "), "yyyy-MM-dd", null,
+                                System.Globalization.DateTimeStyles.None, out DateTime arrival))
+                            {
+                                Console.WriteLine("Invalid arrival date. Use yyyy-MM-dd.");
+                                break;
+                            }
+
+                            if (!DateTime.TryParseExact(Read("Departure (yyyy-MM-dd): "), "yyyy-MM-dd", null,
+                                System.Globalization.DateTimeStyles.None, out DateTime departure) || departure <= arrival)
+                            {
+                                Console.WriteLine("Invalid departure date. Use yyyy-MM-dd and pick a date after arrival.");
+                                break;
+                            }
+
+                            if (!int.TryParse(Read("Number of guests: "), out int guests) || guests <= 0)
+                            {
+                                Console.WriteLine("Invalid number of guests.");
+                                break;
+                            }
+
+                          
+
+
 
                     case "5":
                         foreach (var reservation in reservations.GetAllReservations())
