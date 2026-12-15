@@ -37,7 +37,7 @@ internal class Program
             Console.WriteLine("6. Check in");
             Console.WriteLine("7. Check out");
             Console.WriteLine("8. Add review");
-            Console.WriteLine("9");
+            Console.WriteLine("9. Create reservation");
            
 
             Console.WriteLine("0. Exit");
@@ -92,8 +92,17 @@ internal class Program
                                 break;
                             }
 
-                          
+                            var available = rooms.GetAvailableRooms(arrival, departure, guests).ToList();
+                            if (available.Count == 0)
+                            {
+                                Console.WriteLine("No available rooms found.");
+                                break;
+                            }
 
+                            foreach (var room in available)
+                                Console.WriteLine($"{room.Id} | Room {room.RoomNumber} | {room.RoomTypeName} | {room.PricePerNight:C}/night");
+                            break;
+                        }
 
 
                     case "5":
@@ -121,6 +130,9 @@ internal class Program
                         };
                         Console.WriteLine($"Review created. ID: {reviews.AddReview(review)}");
                         break;
+
+                    case "9":
+
 
                     case "0":
                         return;

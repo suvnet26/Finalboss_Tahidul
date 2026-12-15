@@ -9,7 +9,10 @@ namespace Finalboss_Tahidul.Repositories;
 public class ReservationRepository : IReservationRepository
 {
     private readonly IDbConnectionFactory _factory;
-    public ReservationRepository(IDbConnectionFactory factory) => _factory = factory;
+    public ReservationRepository(IDbConnectionFactory factory)
+    {
+        _factory = factory;
+    }
 
     public int CreateReservation(int customerId, byte guests, int roomId,
         DateTime arrival, DateTime departure, decimal totalPrice)
