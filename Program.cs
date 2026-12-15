@@ -12,8 +12,7 @@ internal class Program
        
 
         const string connectionString =
-        //"Server=;Port=;Database=yh_tahidul, interface;User=l;Password=;";
-          "Server=comet-direct.usbx.me;Port=17815;Database=yh_tahidul_HotelSystem;User=yh_tahidul;Password=pptQRS5vST98rT;";
+        "Server=;Port=;Database=yh_tahidul, interface;User=l;Password=;";
 
 
         using var connection = new MySqlConnection(connectionString);
