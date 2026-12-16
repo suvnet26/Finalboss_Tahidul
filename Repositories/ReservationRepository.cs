@@ -70,7 +70,7 @@ public class ReservationRepository : IReservationRepository
             throw new ArgumentException("Departure must be After Arrival");
 
         using var db=_factory.CreateConnection();
-        db.open();
+        db.Open();
         using var transaction= db.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
 
 
@@ -80,7 +80,7 @@ public class ReservationRepository : IReservationRepository
             "SELECT IsActive FROM Room WHERE Id=@RommId FOR UPDATE;",
             new { RommId = roomId }, transaction);
 
-        if (isActive is null)
+        if (isActive is false)
             throw new InvalidOperationException("Room does not exist.");
         if (isActive == false)
             throw new InvalidOperationException("Room is not active.");
