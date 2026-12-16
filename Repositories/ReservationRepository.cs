@@ -73,7 +73,13 @@ public class ReservationRepository : IReservationRepository
         db.open();
         using var transaction= db.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
 
+
         //Lock this room's row's. Anyone else booking the same room wait here
+
+        var isActive = db.QuerySingleOrDefault<bool>(
+            "SELECT IsActive FROM Room WHERE Id=@RommId FOR UPDATE;",
+            new { RommId = roomId }, transaction);
+            
 
     }
 
