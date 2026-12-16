@@ -65,6 +65,9 @@ public class ReservationRepository : IReservationRepository
     {
         arrival = arrival.Date;
         departure= departure.Date;
+
+        if (departure <= arrival)
+            throw new ArgumentException("Departure must be After Arrival");
     }
 
     public IEnumerable<Reservation> GetAllReservations()
