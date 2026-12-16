@@ -68,6 +68,13 @@ public class ReservationRepository : IReservationRepository
 
         if (departure <= arrival)
             throw new ArgumentException("Departure must be After Arrival");
+
+        using var db=_factory.CreateConnection();
+        db.open();
+        using var transaction= db.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
+
+        //Lock this room's row's. Anyone else booking the same room wait here
+
     }
 
     public IEnumerable<Reservation> GetAllReservations()
