@@ -138,6 +138,30 @@ internal class Program
                                 break;
                             }
 
+                            var reservationList = reservations.GetAllReservations();
+                            if (!reservationList.Any(r => r.Id == reviewReservationId))
+                            {
+                                Console.WriteLine("Reservation not found. Use option 5 to see valid IDs.");
+                                break;
+                            }
+
+                            if (!byte.TryParse(Read("Rating (1-5): "), out byte rating) || rating < 1 || rating > 5)
+                            {
+                                Console.WriteLine("Rating must be a number from 1 to 5.");
+                                break;
+                            }
+
+                            var review = new Review
+                            {
+                                ReservationId = reviewReservationId,
+                                Rating = rating,
+                                Comments = Read("Comment: "),
+                                CreatedAt = DateTime.Now
+                            };
+                            Console.WriteLine($"Review created. ID: {reviews.AddReview(review)}");
+                            break;
+                        }
+
                     case "9":
 
 
