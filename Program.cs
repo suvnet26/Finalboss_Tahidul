@@ -121,15 +121,22 @@ internal class Program
                         break;
 
                     case "8":
-                        var review = new Review
+                        /* var review = new Review
+                         {
+                             ReservationId = int.Parse(Read("Reservation ID: ")),
+                             Rating = byte.Parse(Read("Rating (1-5): ")),
+                             Comments = Read("Comment: "),
+                             CreatedAt = DateTime.Now
+                         };
+                         Console.WriteLine($"Review created. ID: {reviews.AddReview(review)}");
+                         break; */
+
                         {
-                            ReservationId = int.Parse(Read("Reservation ID: ")),
-                            Rating = byte.Parse(Read("Rating (1-5): ")),
-                            Comments = Read("Comment: "),
-                            CreatedAt = DateTime.Now
-                        };
-                        Console.WriteLine($"Review created. ID: {reviews.AddReview(review)}");
-                        break;
+                            if (!int.TryParse(Read("Reservation ID: "), out int reviewReservationId))
+                            {
+                                Console.WriteLine("Invalid reservation ID.");
+                                break;
+                            }
 
                     case "9":
 
