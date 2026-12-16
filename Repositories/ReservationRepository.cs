@@ -13,7 +13,7 @@ public class ReservationRepository : IReservationRepository
     {
         _factory = factory;
     }
-
+    /*
     public int CreateReservation(int customerId, byte guests, int roomId,
         DateTime arrival, DateTime departure, decimal totalPrice)
     {
@@ -57,6 +57,14 @@ public class ReservationRepository : IReservationRepository
 
         transaction.Commit();
         return reservationId;
+    }
+    */
+
+    public int CreateReservation(int customerId, byte guests, int roomId,
+    DateTime arrival, DateTime departure, decimal totalPrice)
+    {
+        arrival = arrival.Date;
+        departure= departure.Date;
     }
 
     public IEnumerable<Reservation> GetAllReservations()
