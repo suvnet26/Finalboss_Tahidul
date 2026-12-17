@@ -11,10 +11,8 @@ internal class Program
     {
        
 
-        const string connectionString =
-          // "Server=;Port=;Database=yh_tahidul, interface;User=l;Password=;";
-        
-
+        const string connectionString ="Server=comet-direct.usbx.me;Port=17815;Database=yh_tahidul_HotelSystem;User=yh_tahidul;Password=pptQRS5vST98rT;";
+        // "Server=;Port=;Database=yh_tahidul, interface;User=l;Password=;";
 
         using var connection = new MySqlConnection(connectionString);
         connection.Open();
@@ -72,7 +70,7 @@ internal class Program
                         break;
 
                     case "4":
-                        {
+                        
                             if (!DateTime.TryParseExact(Read("Arrival (yyyy-MM-dd): "), "yyyy-MM-dd", null,
                                 System.Globalization.DateTimeStyles.None, out DateTime arrival))
                             {
@@ -103,7 +101,7 @@ internal class Program
                             foreach (var room in available)
                                 Console.WriteLine($"{room.Id} | Room {room.RoomNumber} | {room.RoomTypeName} | {room.PricePerNight:C}/night");
                             break;
-                        }
+                        
 
 
                     case "5":
@@ -122,7 +120,7 @@ internal class Program
                         break;
 
                     case "8":
-                        /* var review = new Review
+                         var review = new Review
                          {
                              ReservationId = int.Parse(Read("Reservation ID: ")),
                              Rating = byte.Parse(Read("Rating (1-5): ")),
@@ -130,9 +128,9 @@ internal class Program
                              CreatedAt = DateTime.Now
                          };
                          Console.WriteLine($"Review created. ID: {reviews.AddReview(review)}");
-                         break; */
+                         break; 
 
-                        {
+                       /* {
                             if (!int.TryParse(Read("Reservation ID: "), out int reviewReservationId))
                             {
                                 Console.WriteLine("Invalid reservation ID.");
@@ -161,10 +159,11 @@ internal class Program
                             };
                             Console.WriteLine($"Review created. ID: {reviews.AddReview(review)}");
                             break;
-                        }
+                       */
+                        
 
                     case "9":
-                        {
+                        
                             // 1. Customer must already exist
                             var bookingCustomer = customers.GetByEmail(Read("Customer email: "));
                             if (bookingCustomer is null)
@@ -223,7 +222,7 @@ internal class Program
 
                             Console.WriteLine($"Reservation created. ID: {newReservationId} | {nights} night(s) | Total: {totalPrice:C}");
                             break;
-                        }
+                        
 
                     case "0":
                         return;
